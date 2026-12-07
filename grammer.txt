@@ -1,0 +1,44 @@
+Program        ::= FunctionDecl* EOF
+
+FunctionDecl   ::= "func" Type IDENTIFIER "(" ParamList? ")" Block
+ParamList      ::= Param ( "," Param )*
+Param          ::= Type IDENTIFIER
+
+Type           ::= BaseType ( "[" INT_LITERAL? "]" )?
+BaseType       ::= "int" | "bool"
+
+Block          ::= "{" Statement* "}"
+
+Statement      ::= VarDecl
+                 | ArrayInitDecl
+                 | Assignment
+                 | IfStmt
+                 | WhileStmt
+                 | ReturnStmt
+                 | PrintStmt
+                 | ExprStmt
+
+VarDecl        ::= BaseType IDENTIFIER ( "=" Expression )? ";"
+ArrayInitDecl  ::= BaseType "[" INT_LITERAL "]" IDENTIFIER "=" "{" ExprList? "}" ";"
+Assignment     ::= IDENTIFIER ( "[" Expression "]" )? "=" Expression ";"
+IfStmt         ::= "if" "(" Expression ")" Block ( "else" Block )?
+WhileStmt      ::= "while" "(" Expression ")" Block
+ReturnStmt     ::= "return" Expression? ";"
+PrintStmt      ::= "print" "(" Expression ")" ";"
+ExprStmt       ::= Expression ";"
+
+(* Expression Hierarchy - Lowest to Highest Precedence *)
+Expression     ::= Equality
+Equality       ::= Comparison ( ( "==" | "!=" ) Comparison )*
+Comparison     ::= Term ( ( "<" | "<=" | ">" | ">=" ) Term )*
+Term           ::= Factor ( ( "+" | "-" ) Factor )*
+Factor         ::= Unary ( ( "*" | "/" | "%" ) Unary )*
+Unary          ::= ( "!" | "-" ) Unary | Primary
+
+Primary        ::= INT_LITERAL
+                 | "true"
+                 | "false"
+                 | IDENTIFIER ( "(" ExprList? ")" | "[" Expression "]" )?
+                 | "(" Expression ")"
+
+ExprList       ::= Expression ( "," Expression )*
