@@ -1,1 +1,26 @@
+func bool isPrime(int n) {
+    if (n <= 1) {
+        return false;
+    }
+
+    int i = 2;
+    while (i * i <= n) {
+        if (n % i == 0) {
+            return false;
+        }
+        i = i + 1;
+    }
+
+    return true;
+}
+
+func int main() {
+    int target = 29;
+    if (isPrime(target)) {
+        print(1); // 1 for prime
+    } else {
+        print(0);
+    }
+    return 0;
+}
 
