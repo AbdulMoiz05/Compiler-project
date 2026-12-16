@@ -1,1 +1,15 @@
+func int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    } else {
+        return n * factorial(n - 1);
+    }
+}
+
+func int main() {
+    int num = 5;
+    int result = factorial(num);
+    print(result); // Output: 120
+    return 0;
+}
 
